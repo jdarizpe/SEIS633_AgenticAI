@@ -1,0 +1,4 @@
+Chris Landis (Clanderis)
+
+This file confirms collaborator access to the SEIS633_AgenticAI repo.
+It can be removed after the group has merged a first pull request.
