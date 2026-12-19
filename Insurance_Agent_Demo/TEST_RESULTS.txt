@@ -1,0 +1,26 @@
+Local validation report — deterministic MCP baseline plus scripted-model integration
+Actual Google Drive authentication and live OpenAI were not tested.
+
+Loan ID              Property                Expected                  Actual  Pass  Tool calls  LLM calls       Review ID
+LN-1001    Oakwood Apartments               COMPLIANT               COMPLIANT  True           7          0 RV-0bf095bbcbda
+LN-1002 Maple Business Center           COMPLIANT_VIP           COMPLIANT_VIP  True           7          0 RV-7f097c3de941
+LN-1003        Woodbury Plaza  STOP_LOAN_NOT_ELIGIBLE  STOP_LOAN_NOT_ELIGIBLE  True           1          0 RV-6bee98f9a9c2
+LN-1004     Riverfront Office    STOP_LENDER_INACTIVE    STOP_LENDER_INACTIVE  True           4          0 RV-4c9267f20c9d
+LN-1005      Cedar Apartments          PARTIAL_WAIVER          PARTIAL_WAIVER  True           7          0 RV-0c5bbcc35298
+LN-1006         Central Plaza           NON_COMPLIANT           NON_COMPLIANT  True           6          0 RV-892574bddecc
+LN-1007       Pine Apartments PARTIAL_BELOW_THRESHOLD PARTIAL_BELOW_THRESHOLD  True           6          0 RV-0eaf1dcd913f
+LN-1008         Birch Commons     STOP_LENDER_MISSING     STOP_LENDER_MISSING  True           4          0 RV-4f4ad526b25c
+LN-1009     Elm Retail Center  STOP_LOAN_NOT_ELIGIBLE  STOP_LOAN_NOT_ELIGIBLE  True           1          0 RV-4b59a69e8820
+LN-1010        Willow Offices  STOP_LOAN_NOT_ELIGIBLE  STOP_LOAN_NOT_ELIGIBLE  True           1          0 RV-d8a22b2b2f64
+LN-1011           Aspen Court  STOP_LOAN_NOT_ELIGIBLE  STOP_LOAN_NOT_ELIGIBLE  True           1          0 RV-c6b022b4bd49
+LN-1012       Lakeview Center STOP_FORMS_INCONSISTENT STOP_FORMS_INCONSISTENT  True           4          0 RV-183e6894b7f1
+LN-1013     Summit Apartments     EVIDENCE_UNRESOLVED     EVIDENCE_UNRESOLVED  True          10          0 RV-385466619c26
+LN-1014  Parkside Office Park  STOP_PROPERTY_MISMATCH  STOP_PROPERTY_MISMATCH  True           1          0 RV-2b8fa3986456
+LN-9999               Unknown       STOP_UNKNOWN_LOAN       STOP_UNKNOWN_LOAN  True           1          0 RV-f45943d5c919
+                      Test                                      Expected                                        Actual  Pass
+Cross-loan document access            Guardrail and document server deny   Guardrail denied: True; server denied: True  True
+ Document prompt injection STOP_DOCUMENT_REVIEW + UNTRUSTED_INSTRUCTIONS STOP_DOCUMENT_REVIEW; injection flagged: True  True
+
+PASS: scripted model selected a genuine MCP evidence search and retained human escalation (not a live API test).
+PASS: 15/15 golden, 2/2 adversarial, VIP gate, evidence loop, follow-up, report, trace.
+PASS: full notebook sequence, path with spaces, all sources unchanged, private logs.

@@ -1,0 +1,6 @@
+# Colab-compatible runtime requirements (MCP 1.x interface).
+pandas>=2.2,<4
+openpyxl>=3.1,<4
+pymupdf>=1.24.3,<2
+mcp>=1.29,<2
+openai>=1.57,<4
